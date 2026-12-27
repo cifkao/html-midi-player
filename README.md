@@ -4,8 +4,7 @@
 [![npm package daily downloads](https://badgen.net/npm/dm/html-midi-player)](https://npmjs.com/package/html-midi-player)
 [![jsDelivr](https://data.jsdelivr.com/v1/package/npm/html-midi-player/badge?style=rounded)](https://www.jsdelivr.com/package/npm/html-midi-player)
 [![Published on webcomponents.org](https://img.shields.io/badge/webcomponents.org-published-blue.svg)](https://www.webcomponents.org/element/html-midi-player)
-[![Context7](https://img.shields.io/badge/Context7-Indexed-16A34A)](https://context7.com/cifkao/html-midi-player)
-[![Docs7](https://img.shields.io/badge/Docs7-Documentation-16A34A)](https://html-midi-player.docs7.io/)
+[![Docs7](https://img.shields.io/badge/Docs7-docs-16A34A)](https://html-midi-player.docs7.io/)
 
 [`<midi-player>`](https://github.com/cifkao/html-midi-player/blob/master/doc/midi-player.md#midi-player)
 and [`<midi-visualizer>`](https://github.com/cifkao/html-midi-player/blob/master/doc/midi-visualizer.md#midi-visualizer)

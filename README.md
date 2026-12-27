@@ -153,7 +153,7 @@ This library is a relatively thin wrapper around [Magenta.js](https://github.com
 
 ## Limitations
 - Only one player can play at a time. Starting a player will stop any other player which is currently playing. ([#1](https://github.com/cifkao/html-midi-player/issues/1))
-  This can actually be a benefit in many cases.
+  (This can actually be the desired behavior in many cases.)
 - Playback position only gets updated on note onsets. This may cause the player to appear stuck.
 
 ## Used by

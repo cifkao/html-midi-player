@@ -7,7 +7,7 @@ Use **one** installation method per page. Both register `<midi-player>` and `<mi
 
 ## Plain HTML
 
-Put the combined script in the page head. It loads Tone.js, the Magenta.js core and the player in dependency order.
+Put the combined script in the page head. It loads the player and its two dependencies. Tone.js handles browser audio. [Magenta.js](https://github.com/magenta/magenta-js) is the JavaScript music library the player uses to read MIDI files, play notes and draw visualizations.
 
 ```html
 <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/html-midi-player@1.6.0"></script>
@@ -44,9 +44,13 @@ For server-rendered apps, [load the package on the client](/react). Once you imp
 | --- | --- | --- |
 | Omit `sound-font` | `player.soundFont = null` | Oscillator synth |
 | `sound-font` | `player.soundFont = ''` | Default instrument samples |
-| `sound-font="/samples/kit"` | `player.soundFont = '/samples/kit'` | Your Magenta-compatible sample directory |
+| `sound-font="/samples/kit"` | `player.soundFont = '/samples/kit'` | Your own instrument samples |
 
-A custom sample directory needs the metadata and samples expected by Magenta. A standalone `.sf2` file cannot be used directly. For a first test, start with the oscillator to isolate MIDI loading from sample loading.
+## Use your own instrument samples
+
+Set `sound-font` to the URL of a folder that follows the [SoundFont format used by the Magenta.js music library](https://magenta.github.io/magenta-js/music/classes/_core_soundfont_.soundfont.html). In the example above, the player reads `/samples/kit/soundfont.json` to find the instruments. Each instrument has its own subfolder with an `instrument.json` file and MP3 samples.
+
+If you have a single `.sf2` file, convert it to this folder structure first. To check that the MIDI file plays while you set up the samples, omit `sound-font`.
 
 ## Check registration
 

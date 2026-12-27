@@ -11,15 +11,15 @@ description: "Set the file, view type and drawing configuration for a midi-visua
 | --- | --- | --- |
 | `type` | `type` | `piano-roll`, `waterfall` or `staff` |
 | `src` | `src` | File URL for a standalone view |
-| — | `noteSequence` | Magenta sequence to display, or `null` |
-| — | `config` | A JavaScript object with options for the chosen view |
+| — | `noteSequence` | A [`NoteSequence`](https://magenta.github.io/magenta-js/music/modules/_core_midi_io_.html) object containing the notes to draw and their timing, or `null` |
+| — | `config` | A JavaScript object with [drawing options for the chosen view](https://magenta.github.io/magenta-js/music/modules/_core_visualizer_.html) |
 
 ## Methods
 
 | Call | Effect |
 | --- | --- |
 | `redraw()` | Redraw the visualization |
-| `redraw(note)` | Redraw with a Magenta note highlighted |
+| `redraw(note)` | Highlight a note from the displayed sequence, such as `view.noteSequence.notes[0]` |
 | `clearActiveNotes()` | Remove active note highlights |
 | `reload()` | Reinitialize the view with the current content |
 

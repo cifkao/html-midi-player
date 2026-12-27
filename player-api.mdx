@@ -14,15 +14,15 @@ description: "Attributes, JavaScript properties, methods, events and CSS parts f
 | HTML attribute | JavaScript property | Use |
 | --- | --- | --- |
 | `src` | `src` | URL of a MIDI file, or `null` when unset |
-| `sound-font` | `soundFont` | Empty string for default samples, URL for custom samples, `null` for the oscillator |
+| `sound-font` | `soundFont` | Empty string for default samples, URL of a [custom sample folder](https://magenta.github.io/magenta-js/music/classes/_core_soundfont_.soundfont.html), `null` for the oscillator |
 | `loop` | `loop` | Boolean. Remove the attribute to disable repetition |
 | `visualizer` | Use `setAttribute` | CSS selector matching one or more visualizers |
-| — | `noteSequence` | Magenta note sequence object, or `null` |
+| — | `noteSequence` | The loaded notes and their timing, or `null` |
 | — | `currentTime` | Playback position in seconds. Assign a number to seek |
 | — | `duration` | Track length in seconds |
 | — | `playing` | Whether playback is active |
 
-Supply a URL or set `noteSequence` directly if you already have a Magenta sequence. Wait for `load` before using the duration.
+For a MIDI file, set `src` and wait for `load` before reading `duration`. The player uses [Magenta.js](https://github.com/magenta/magenta-js), a JavaScript music library, to [convert the file into a `NoteSequence`](https://magenta.github.io/magenta-js/music/modules/_core_midi_io_.html). This object stores each note’s pitch, start time and end time. If your app already has one, assign it to `player.noteSequence` directly.
 
 ## Methods
 

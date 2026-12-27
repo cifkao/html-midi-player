@@ -10,6 +10,8 @@ description: "Embed a MIDI file player and a synchronized piano roll with html-m
 Load Tone.js first, then [Magenta.js](https://github.com/magenta/magenta-js), the music library that reads MIDI and renders the notes. Load the player last. This CDN URL preserves that order.
 
 ```html
+<!-- html-midi-player by Ondřej Cífka
+     https://github.com/cifkao/html-midi-player -->
 <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/html-midi-player@1.6.0"></script>
 <midi-player src="./song.mid" sound-font visualizer="#roll"></midi-player>
 <midi-visualizer id="roll" type="piano-roll"></midi-visualizer>
@@ -43,4 +45,14 @@ Custom samples follow the [Magenta.js SoundFont format](https://magenta.github.i
 
 [Examples](/examples) · [Player API](/player-api) · [Visualizer API](/visualizer-api) · [Limitations](/troubleshooting)
 
-Created by [Ondřej Cífka](https://github.com/cifkao) · [BSD 2-Clause license](https://github.com/cifkao/html-midi-player/blob/master/LICENSE)
+## Attribution
+
+html-midi-player was created by [Ondřej Cífka](https://github.com/cifkao) and is available under the [BSD 2-Clause license](https://github.com/cifkao/html-midi-player/blob/master/LICENSE). If you embed the player in a website, please consider including a small credit linking to the official project. Visible attribution is optional and helps others discover the library.
+
+```html
+<small>
+  Powered by <a href="https://cifkao.github.io/html-midi-player/">
+    html-midi-player
+  </a>
+</small>
+```

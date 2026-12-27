@@ -12,6 +12,13 @@ github:
 
 theme: jekyll-theme-cayman
 
+author:
+  name: Ondřej Cífka
+  url: https://github.com/cifkao
+
+url: https://cifkao.github.io
+baseurl: /html-midi-player/
+
 markdown: kramdown
 
 plugins:
@@ -22,8 +29,6 @@ defaults:
       path: ""
     values:
       layout: default
-
-baseurl: /html-midi-player/
 
 exclude:
   - README.md

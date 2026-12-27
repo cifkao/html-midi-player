@@ -41,4 +41,15 @@ Use `addVisualizer()` for dynamic elements or a [CSS selector](/examples) for st
 
 Detach with `linkedPlayer.removeVisualizer(view)`.
 
+## Preview before playback
+
+A bound visualizer receives the player's sequence when playback starts. To render a new file before playback, assign `noteSequence` on `load`. For the example above, move the `src` assignment below the listener.
+
+```js
+linkedPlayer.addEventListener('load', () => {
+  view.noteSequence = linkedPlayer.noteSequence;
+});
+linkedPlayer.src = './song.mid';
+```
+
 [Generated API reference on GitHub](https://github.com/cifkao/html-midi-player/blob/master/doc/midi-visualizer.md)

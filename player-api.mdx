@@ -24,6 +24,28 @@ After [registration](/), use `start()` and `stop()` for programmatic playback.
 
 The [Magenta.js music library](https://github.com/magenta/magenta-js) converts MIDI files into [`NoteSequence` objects](https://magenta.github.io/magenta-js/music/modules/_core_midi_io_.html) that store each note’s pitch, start time and end time. Assign an existing sequence directly to `player.noteSequence` or set `src` and wait for `load`.
 
+## Loading lifecycle
+
+Changing `src`, `noteSequence` or `soundFont` reinitializes the player asynchronously. No additional `reload()` call is needed.
+
+Disable custom playback controls before changing the source or samples and wait for `load` before enabling them again. Register the listener before assigning the source.
+
+```js
+const player = document.querySelector('midi-player');
+const playButton = document.querySelector('#play');
+
+player.addEventListener('load', () => {
+  playButton.disabled = false;
+});
+
+function setSource(url) {
+  playButton.disabled = true;
+  player.src = url;
+}
+```
+
+See [loading errors](/troubleshooting) if the event never fires.
+
 ## Methods
 
 | Call | Effect |

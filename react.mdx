@@ -66,3 +66,27 @@ export default function Page() {
 ```
 
 In Next.js this path maps to `public/music/song.mid`. Changing `src` resets playback. The alert covers initialization failures. For file and sample errors, see [common mistakes](/troubleshooting).
+
+## TypeScript
+
+The npm package includes declarations in `dist/esm/index.d.ts`. Check the installed declarations for exported element and event types. You can also use structural types for the subset of the [player API](/player-api) you need.
+
+In a browser entry point with a player already in the DOM:
+
+```ts
+import 'html-midi-player';
+
+type MidiPlayer = HTMLElement & {
+  start(): void;
+  stop(): void;
+  currentTime: number;
+};
+
+const player = document.querySelector<MidiPlayer>('midi-player')!;
+player.addEventListener('stop', event => {
+  const { finished } = (event as CustomEvent<{ finished: boolean }>).detail;
+  if (finished) console.log('Finished');
+});
+```
+
+In a server-rendered app, keep the runtime import inside a client effect as above.

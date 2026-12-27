@@ -14,6 +14,10 @@ description: "Diagnose MIDI loading, audio, visualization and playback problems.
 | Silent playback | Wait for `load`, call `start()` on user input and omit `sound-font` to isolate sample failures. |
 | Custom samples fail | Point to a [sample directory](https://magenta.github.io/magenta-js/music/classes/_core_soundfont_.soundfont.html). A single `.sf2` file is unsupported. |
 
+### Loading errors with custom controls
+
+`load` fires only after successful initialization. The player has no documented loading-error event. Keep the built-in controls visible to retain the error indicator and its tooltip. Check the browser network panel for failed MIDI or sample requests.
+
 ## Playback and visualization
 
 - **One active player.** Starting another player interrupts the first. For synchronized views, [connect multiple visualizers](/examples) to one player.

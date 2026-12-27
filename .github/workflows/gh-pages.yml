@@ -18,24 +18,13 @@ jobs:
           bundler-cache: true
 
       - name: Set up Node.js environment
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v6
         with:
-          node-version: 21.6.2
-
-      - name: Cache node_modules
-        uses: actions/cache@v4
-        env:
-          cache-name: cache-node-modules
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
+          node-version: '24'
+          cache: npm
 
       - name: Install Node.js dependencies
-        run: npm install
+        run: npm ci --include=dev
 
       - name: Build website
         run: npm run build

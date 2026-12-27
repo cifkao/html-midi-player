@@ -1,4 +1,5 @@
 ---
+canonical_url: https://cifkao.github.io/html-midi-player/
 ---
 
 <div>

@@ -47,6 +47,7 @@ jobs:
           path: _site/
 
   deploy:
+    if: github.repository == 'cifkao/html-midi-player'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

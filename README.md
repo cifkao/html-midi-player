@@ -170,7 +170,6 @@ This library is a relatively thin wrapper around [Magenta.js](https://github.com
 
 Research projects and demos:
 
-- [Rubin Rhapsodies](https://lsst-tvssc.github.io/RubinRhapsodies/) – astronomical data sonification
 - [Variable-Length Piano Infilling](https://jackyhsiung.github.io/piano-infilling-demo/)
 - [Stochastic Positional Encoding](https://cifkao.github.io/spe/)
 - [Interactive Music Inpainting](https://sonycslparis.github.io/music-inpainting-ts/)

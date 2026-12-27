@@ -16,7 +16,7 @@ Works in Jupyter notebooks, Colab, and Weights & Biases thanks to the [midi-play
 * [Advanced demo](https://codepen.io/cifkao/pen/GRZxqZN)
 * [Website](https://cifkao.github.io/html-midi-player/) [[source](https://github.com/cifkao/html-midi-player/tree/www)] with MIDI file upload
 
-Notable websites that use `html-midi-player` include [abcnotation.com](https://abcnotation.com/), [Musical Nexus](https://musicalnexus.net/) and demo websites for music generation models: [piano infilling](https://jackyhsiung.github.io/piano-infilling-demo/), [stochastic positional encoding](https://cifkao.github.io/spe/).
+See [notable projects using `html-midi-player`](#used-by).
 
 If you use `html-midi-player` on your website, please consider linking back to [the repository](https://github.com/cifkao/html-midi-player/).
 
@@ -155,3 +155,28 @@ This library is a relatively thin wrapper around [Magenta.js](https://github.com
 - Only one player can play at a time. Starting a player will stop any other player which is currently playing. ([#1](https://github.com/cifkao/html-midi-player/issues/1))
   This can actually be a benefit in many cases.
 - Playback position only gets updated on note onsets. This may cause the player to appear stuck.
+
+## Used by
+
+- [abcnotation.com](https://abcnotation.com/) – the official home of ABC music notation and a large archive of folk and traditional tunes
+- [RWKV-Runner](https://github.com/josStorer/RWKV-Runner#composition) – AI-assisted music composition interface
+- [mei-friend](https://mei-friend.mdw.ac.at/) – web-based music notation and encoding editor
+- [Teia](https://teia.art/) – community-run digital art marketplace
+- [Rubin Rhapsodies](https://lsst-tvssc.github.io/RubinRhapsodies/) – astronomical data sonification
+- [Cadernin](https://cadern.in/) – sheet music for Brazilian street carnival musicians
+- [Bol Processor](https://bolprocessor.org/midi-file/) – music composition and improvisation software
+- [CLARA](https://github.com/trompamusic/clara) – digital companion for instrumental music practice
+
+Research projects and demos:
+
+- [Rubin Rhapsodies](https://lsst-tvssc.github.io/RubinRhapsodies/) – astronomical data sonification
+- [Variable-Length Piano Infilling](https://jackyhsiung.github.io/piano-infilling-demo/)
+- [Stochastic Positional Encoding](https://cifkao.github.io/spe/)
+- [Interactive Music Inpainting](https://sonycslparis.github.io/music-inpainting-ts/)
+- [YourMT3](https://huggingface.co/spaces/mimbres/YourMT3-cpu) – multi-instrument music transcription
+
+## License and attribution
+
+`html-midi-player` is developed by [Ondřej Cífka](https://github.com/cifkao) and released under the [BSD 2-Clause License](LICENSE).
+
+If you use `html-midi-player` in your project, please consider crediting it by linking back to the [official repository](https://github.com/cifkao/html-midi-player).

@@ -1,50 +1,46 @@
 ---
-title: "Embed a MIDI player in HTML"
-description: "Play a MIDI file in the browser and follow the notes on a synchronized piano roll."
+title: "Quickstart"
+description: "Embed a MIDI file player and a synchronized piano roll with html-midi-player 1.6.0."
 ---
 
-**html-midi-player** gives you two Web Components. Use `<midi-player>` for playback controls and add `<midi-visualizer>` to show the notes. You can use both in plain HTML.
+[Live demo](https://cifkao.github.io/html-midi-player/) · [GitHub](https://github.com/cifkao/html-midi-player) · [npm](https://www.npmjs.com/package/html-midi-player)
 
-[Try the live player](https://cifkao.github.io/html-midi-player/) · [View the source](https://github.com/cifkao/html-midi-player) · [Get the npm package](https://www.npmjs.com/package/html-midi-player)
+## Plain HTML
 
-## Play your first file
-
-Save this as `index.html` next to a MIDI file named `song.mid`. Serve the folder over HTTP and press **Play** when the controls become available.
+Load Tone.js first, then [Magenta.js](https://github.com/magenta/magenta-js), the music library that reads MIDI and renders the notes. Load the player last. This CDN URL preserves that order.
 
 ```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MIDI player</title>
-    <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/html-midi-player@1.6.0"></script>
-  </head>
-  <body>
-    <midi-player src="./song.mid" sound-font visualizer="#roll"></midi-player>
-    <midi-visualizer id="roll" type="piano-roll"></midi-visualizer>
-  </body>
-</html>
+<script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/html-midi-player@1.6.0"></script>
+<midi-player src="./song.mid" sound-font visualizer="#roll"></midi-player>
+<midi-visualizer id="roll" type="piano-roll"></midi-visualizer>
 ```
 
-For a local test, run `python3 -m http.server 8000 --bind 127.0.0.1` in that folder and open `http://127.0.0.1:8000/`. The browser fetches the scripts and instrument samples over the internet.
+Set `src` on the player alone. For playback without a piano roll, omit the `visualizer` attribute and the `<midi-visualizer>` element.
 
-## Keep just the controls
+## npm
 
-Keep the script in the page head and replace the two elements in the body with this one. Omit `sound-font` to hear the built-in oscillator without downloading samples.
-
-```html
-<midi-player src="./song.mid"></midi-player>
+```bash
+npm install html-midi-player@1.6.0
 ```
 
-## What do you want to build?
+In a browser entry point, replace the CDN script with a single import. Keep the same HTML elements.
 
-| Goal | Start here |
-| --- | --- |
-| Add playback to a bundled app | [Install with npm](/installation) |
-| Let visitors open their own files | [Local file picker](/local-files) |
-| Switch between notes, keys and notation | [Piano roll, waterfall and staff](/visualizers) |
-| React to a note or the end of a track | [Playback controls and events](/playback) |
-| Embed the player in a client component | [React and Next.js](/react) |
+```js
+import 'html-midi-player';
+```
 
-Created by [Ondřej Cífka](https://github.com/cifkao). The library is available under the [BSD 2-Clause license](https://github.com/cifkao/html-midi-player/blob/master/LICENSE).
+For server rendering, [import on the client](/react).
+
+## Instrument sounds
+
+| HTML | JavaScript | Sound |
+| --- | --- | --- |
+| Omit `sound-font` | `player.soundFont = null` | Oscillator |
+| `sound-font` | `player.soundFont = ''` | Default instrument samples |
+| `sound-font="/samples/kit"` | `player.soundFont = '/samples/kit'` | Custom samples |
+
+Custom samples follow the [Magenta.js SoundFont format](https://magenta.github.io/magenta-js/music/classes/_core_soundfont_.soundfont.html). Point to the folder containing `soundfont.json`. Each instrument subfolder needs `instrument.json` and MP3 samples. Convert standalone `.sf2` files before use.
+
+[Examples](/examples) · [Player API](/player-api) · [Visualizer API](/visualizer-api) · [Limitations](/troubleshooting)
+
+Created by [Ondřej Cífka](https://github.com/cifkao) · [BSD 2-Clause license](https://github.com/cifkao/html-midi-player/blob/master/LICENSE)

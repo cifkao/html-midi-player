@@ -1,0 +1,89 @@
+---
+title: "Examples"
+description: "Play local files, link visualizers, control playback and style the player."
+---
+
+Each example assumes the [quickstart script or import](/) has registered both elements.
+
+## Open a local MIDI file
+
+```html
+<input id="file" type="file" accept=".mid,.midi,audio/midi" aria-label="MIDI file">
+<midi-player id="local" visualizer="#preview"></midi-player>
+<midi-visualizer id="preview" type="piano-roll"></midi-visualizer>
+<script>
+  const local = document.getElementById('local');
+  let activeUrl;
+  document.getElementById('file').addEventListener('change', event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    local.stop();
+    if (activeUrl) URL.revokeObjectURL(activeUrl);
+    activeUrl = URL.createObjectURL(file);
+    local.src = activeUrl;
+  });
+</script>
+```
+
+Keep the active URL until the file is replaced or the player unmounts.
+
+## Synchronize multiple views
+
+The player accepts a comma-separated CSS selector. Set drawing options through the `config` property in JavaScript.
+
+```html
+<midi-player src="./song.mid" visualizer="#timeline, #keys"></midi-player>
+<midi-visualizer id="timeline" type="piano-roll"></midi-visualizer>
+<midi-visualizer id="keys" type="waterfall"></midi-visualizer>
+<script>
+  const roll = document.getElementById('timeline');
+  roll.config = { noteHeight: 5, pixelsPerTimeStep: 75 };
+</script>
+```
+
+For a standalone staff view, put `src` on the visualizer itself.
+
+```html
+<midi-visualizer type="staff" src="./song.mid"></midi-visualizer>
+```
+
+For dynamically mounted elements, [bind by reference](/visualizer-api).
+
+## Control playback and detect completion
+
+Register `load` before assigning `src`. Start playback from a user gesture. Advance a playlist only when `event.detail.finished` is true.
+
+```html
+<midi-player id="track"></midi-player>
+<button type="button" id="start" disabled>Play</button>
+<button type="button" id="reset" disabled>Stop and rewind</button>
+<script>
+  const track = document.getElementById('track');
+  const start = document.getElementById('start');
+  const reset = document.getElementById('reset');
+  track.addEventListener('load', () => {
+    start.disabled = reset.disabled = false;
+  });
+  start.onclick = () => track.start();
+  reset.onclick = () => {
+    track.stop();
+    track.currentTime = 0;
+  };
+  track.addEventListener('stop', event => {
+    if (event.detail.finished) console.log('Track finished');
+  });
+  track.src = './song.mid';
+</script>
+```
+
+## Style the built-in controls
+
+```css
+midi-player::part(control-panel) {
+  background: #e4f6ef;
+  color: #143b33;
+  border-radius: 12px;
+}
+```
+
+See the [player API](/player-api) for all CSS parts and events.

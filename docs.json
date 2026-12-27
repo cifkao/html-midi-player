@@ -11,16 +11,13 @@
       {
         "group": "Get started",
         "pages": [
-          "index",
-          "installation"
+          "index"
         ]
       },
       {
         "group": "Guides",
         "pages": [
-          "local-files",
-          "visualizers",
-          "playback",
+          "examples",
           "react"
         ]
       },

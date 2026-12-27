@@ -1,17 +1,11 @@
 ---
-title: "React and Next.js"
-description: "Load the Web Components in the browser and keep the player in sync with a React prop."
+title: "Framework integration"
+description: "Use html-midi-player with React and Next.js without importing browser APIs on the server."
 ---
 
-Install the library in your React app. Put a MIDI file at the public URL `/music/song.mid`. In Next.js that usually means saving it as `public/music/song.mid`.
+## React and Next.js
 
-```bash
-npm install html-midi-player@1.6.0
-```
-
-## A client component with a piano roll
-
-Save this as `MidiExample.jsx`. The effect runs in the browser, so the module can register custom elements without accessing the server DOM. It creates a separate player for each instance and connects the visualizer by reference, avoiding shared IDs.
+[Install with npm](/), then import the package inside a client effect. Use `addVisualizer()` to pair each instance with its own view without shared IDs.
 
 ```jsx
 'use client';
@@ -61,7 +55,7 @@ export default function MidiExample({ src }) {
 }
 ```
 
-## Render it on a page
+## Usage
 
 ```jsx
 import MidiExample from './MidiExample';
@@ -71,6 +65,4 @@ export default function Page() {
 }
 ```
 
-Changing `src` replaces the player and resets playback. Cleanup stops the previous track. The cancellation flag also prevents a late import from adding another player after unmount.
-
-The alert covers module and initialization failures. For a missing MIDI file or sample request, inspect the built-in player and the browser network panel. See [Troubleshooting](/troubleshooting).
+In Next.js this path maps to `public/music/song.mid`. Changing `src` resets playback. The alert covers initialization failures. For file and sample errors, see [common mistakes](/troubleshooting).

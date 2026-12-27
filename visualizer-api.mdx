@@ -3,7 +3,7 @@ title: "MIDI visualizer API"
 description: "Set the file, view type and drawing configuration for a midi-visualizer element."
 ---
 
-`<midi-visualizer>` draws a sequence. It can read a file independently or follow a player. [Register both elements](/installation) before using the API.
+After [registration](/), use `src` for a standalone view or bind the visualizer to a player.
 
 ## Attributes and properties
 
@@ -25,20 +25,20 @@ description: "Set the file, view type and drawing configuration for a midi-visua
 
 ## Connect an existing view
 
-Use this pattern when a framework gives you element references or the elements are created after page load. With a fixed layout, the [visualizer attribute](/visualizers) is simpler. Use one binding method per pair.
+Use `addVisualizer()` for dynamic elements or a [CSS selector](/examples) for static markup. Bind each pair once.
 
 ```html
-<midi-player id="track"></midi-player>
+<midi-player id="linkedPlayer"></midi-player>
 <midi-visualizer id="view" type="piano-roll"></midi-visualizer>
 <script>
-  const track = document.getElementById('track');
+  const linkedPlayer = document.getElementById('linkedPlayer');
   const view = document.getElementById('view');
   view.config = { noteHeight: 4, pixelsPerTimeStep: 60 };
-  track.addVisualizer(view);
-  track.src = './song.mid';
+  linkedPlayer.addVisualizer(view);
+  linkedPlayer.src = './song.mid';
 </script>
 ```
 
-Call `track.removeVisualizer(view)` when removing a dynamically linked view. To replace it, attach the new element with `addVisualizer`.
+Detach with `linkedPlayer.removeVisualizer(view)`.
 
 [Generated API reference on GitHub](https://github.com/cifkao/html-midi-player/blob/master/doc/midi-visualizer.md)

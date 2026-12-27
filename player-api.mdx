@@ -3,7 +3,7 @@ title: "MIDI player API"
 description: "Attributes, JavaScript properties, methods, events and CSS parts for the midi-player element."
 ---
 
-`<midi-player>` loads a MIDI sequence and renders playback controls. [Register the component](/installation) before calling its methods.
+After [registration](/), use `start()` and `stop()` for programmatic playback.
 
 ```html
 <midi-player id="player" src="./song.mid" sound-font loop></midi-player>
@@ -22,19 +22,19 @@ description: "Attributes, JavaScript properties, methods, events and CSS parts f
 | — | `duration` | Track length in seconds |
 | — | `playing` | Whether playback is active |
 
-For a MIDI file, set `src` and wait for `load` before reading `duration`. The player uses [Magenta.js](https://github.com/magenta/magenta-js), a JavaScript music library, to [convert the file into a `NoteSequence`](https://magenta.github.io/magenta-js/music/modules/_core_midi_io_.html). This object stores each note’s pitch, start time and end time. If your app already has one, assign it to `player.noteSequence` directly.
+The [Magenta.js music library](https://github.com/magenta/magenta-js) converts MIDI files into [`NoteSequence` objects](https://magenta.github.io/magenta-js/music/modules/_core_midi_io_.html) that store each note’s pitch, start time and end time. Assign an existing sequence directly to `player.noteSequence` or set `src` and wait for `load`.
 
 ## Methods
 
 | Call | Effect |
 | --- | --- |
 | `start()` | Begin playback from the current position, restarting if no notes remain |
-| `stop()` | Stop playback without explicitly rewinding |
+| `stop()` | Keep the current position. Set `currentTime = 0` to rewind |
 | `reload()` | Reinitialize the player with the current source |
 | `addVisualizer(view)` | Connect an existing visualizer element |
 | `removeVisualizer(view)` | Disconnect that element |
 
-Only one player can play at a time. Starting a second player stops the first.
+Starting another player stops the current one.
 
 ## Events
 
@@ -43,8 +43,8 @@ Only one player can play at a time. Starting a second player stops the first.
 | `load` | Content is ready | `player.duration` |
 | `start` | Playback starts | `player.playing` |
 | `note` | A note starts | `event.detail.note` |
-| `loop` | The track repeats | `player.loop` |
-| `stop` | Playback ends or stops early | `event.detail.finished` |
+| `loop` | Playback repeats without a `stop` event | `player.loop` |
+| `stop` | Playback ends or stops early | `event.detail.finished` is true only on natural completion |
 
 ```js
 const player = document.getElementById('player');
@@ -58,4 +58,4 @@ player.addEventListener('note', event => {
 
 Use `midi-player::part(control-panel)` for the control strip. Other exposed names are `play-button`, `seek-bar`, `time`, `current-time`, `total-time` and `loading-overlay`.
 
-[Controls example](/playback) · [Generated API reference on GitHub](https://github.com/cifkao/html-midi-player/blob/master/doc/midi-player.md)
+[Controls example](/examples) · [Generated API reference on GitHub](https://github.com/cifkao/html-midi-player/blob/master/doc/midi-player.md)

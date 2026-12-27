@@ -1,0 +1,76 @@
+---
+title: "React and Next.js"
+description: "Load the Web Components in the browser and keep the player in sync with a React prop."
+---
+
+Install the library in your React app. Put a MIDI file at the public URL `/music/song.mid`. In Next.js that usually means saving it as `public/music/song.mid`.
+
+```bash
+npm install html-midi-player@1.6.0
+```
+
+## A client component with a piano roll
+
+Save this as `MidiExample.jsx`. The effect runs in the browser, so the module can register custom elements without accessing the server DOM. It creates a separate player for each instance and connects the visualizer by reference, avoiding shared IDs.
+
+```jsx
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+export default function MidiExample({ src }) {
+  const host = useRef(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const node = host.current;
+    let cancelled = false;
+    let player;
+    let roll;
+    setFailed(false);
+
+    import('html-midi-player').then(() => {
+      if (cancelled) return;
+      player = document.createElement('midi-player');
+      roll = document.createElement('midi-visualizer');
+      roll.type = 'piano-roll';
+      player.setAttribute('sound-font', '');
+      node.replaceChildren(player, roll);
+      player.addVisualizer(roll);
+      player.src = src;
+    }).catch(() => {
+      if (!cancelled) setFailed(true);
+    });
+
+    return () => {
+      cancelled = true;
+      if (player) {
+        player.stop();
+        player.removeVisualizer(roll);
+      }
+      node.replaceChildren();
+    };
+  }, [src]);
+
+  return (
+    <section aria-label="MIDI preview">
+      {failed && <p role="alert">Could not initialize the MIDI player.</p>}
+      <div ref={host} />
+    </section>
+  );
+}
+```
+
+## Render it on a page
+
+```jsx
+import MidiExample from './MidiExample';
+
+export default function Page() {
+  return <MidiExample src="/music/song.mid" />;
+}
+```
+
+Changing `src` replaces the player and resets playback. Cleanup stops the previous track. The cancellation flag also prevents a late import from adding another player after unmount.
+
+The alert covers module and initialization failures. For a missing MIDI file or sample request, inspect the built-in player and the browser network panel. See [Troubleshooting](/troubleshooting).

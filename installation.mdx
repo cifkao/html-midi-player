@@ -1,0 +1,60 @@
+---
+title: "Install html-midi-player"
+description: "Choose a script tag or an npm import to register the player and visualizer."
+---
+
+Use **one** installation method per page. Both register `<midi-player>` and `<midi-visualizer>`. These examples target version `1.6.0`.
+
+## Plain HTML
+
+Put the combined script in the page head. It loads Tone.js, the Magenta.js core and the player in dependency order.
+
+```html
+<script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/html-midi-player@1.6.0"></script>
+```
+
+Then put a player in the body and point it at a MIDI file served by your site.
+
+```html
+<midi-player src="/music/example.mid" sound-font></midi-player>
+```
+
+## npm and a browser bundler
+
+```bash
+npm install html-midi-player@1.6.0
+```
+
+Import the package for its side effect in your browser entry point. In this example the entry point runs after the document body exists.
+
+```js
+import 'html-midi-player';
+
+const player = document.createElement('midi-player');
+player.src = '/music/example.mid';
+player.soundFont = '';
+document.body.append(player);
+```
+
+For server-rendered apps, [load the package on the client](/react). Once you import the module, leave the CDN script out of your HTML.
+
+## Choose a sound
+
+| HTML | JavaScript | Result |
+| --- | --- | --- |
+| Omit `sound-font` | `player.soundFont = null` | Oscillator synth |
+| `sound-font` | `player.soundFont = ''` | Default instrument samples |
+| `sound-font="/samples/kit"` | `player.soundFont = '/samples/kit'` | Your Magenta-compatible sample directory |
+
+A custom sample directory needs the metadata and samples expected by Magenta. A standalone `.sf2` file cannot be used directly. For a first test, start with the oscillator to isolate MIDI loading from sample loading.
+
+## Check registration
+
+In the browser console, both calls should return constructors once the script has run.
+
+```js
+console.log(customElements.get('midi-player'));
+console.log(customElements.get('midi-visualizer'));
+```
+
+If either value is `undefined`, check the script request and the first console error. See [Troubleshooting](/troubleshooting).

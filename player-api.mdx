@@ -1,0 +1,61 @@
+---
+title: "MIDI player API"
+description: "Attributes, JavaScript properties, methods, events and CSS parts for the midi-player element."
+---
+
+`<midi-player>` loads a MIDI sequence and renders playback controls. [Register the component](/installation) before calling its methods.
+
+```html
+<midi-player id="player" src="./song.mid" sound-font loop></midi-player>
+```
+
+## Attributes and properties
+
+| HTML attribute | JavaScript property | Use |
+| --- | --- | --- |
+| `src` | `src` | URL of a MIDI file, or `null` when unset |
+| `sound-font` | `soundFont` | Empty string for default samples, URL for custom samples, `null` for the oscillator |
+| `loop` | `loop` | Boolean. Remove the attribute to disable repetition |
+| `visualizer` | Use `setAttribute` | CSS selector matching one or more visualizers |
+| — | `noteSequence` | Magenta note sequence object, or `null` |
+| — | `currentTime` | Playback position in seconds. Assign a number to seek |
+| — | `duration` | Track length in seconds |
+| — | `playing` | Whether playback is active |
+
+Supply a URL or set `noteSequence` directly if you already have a Magenta sequence. Wait for `load` before using the duration.
+
+## Methods
+
+| Call | Effect |
+| --- | --- |
+| `start()` | Begin playback from the current position, restarting if no notes remain |
+| `stop()` | Stop playback without explicitly rewinding |
+| `reload()` | Reinitialize the player with the current source |
+| `addVisualizer(view)` | Connect an existing visualizer element |
+| `removeVisualizer(view)` | Disconnect that element |
+
+Only one player can play at a time. Starting a second player stops the first.
+
+## Events
+
+| Event | When it fires | Useful value |
+| --- | --- | --- |
+| `load` | Content is ready | `player.duration` |
+| `start` | Playback starts | `player.playing` |
+| `note` | A note starts | `event.detail.note` |
+| `loop` | The track repeats | `player.loop` |
+| `stop` | Playback ends or stops early | `event.detail.finished` |
+
+```js
+const player = document.getElementById('player');
+player.addEventListener('note', event => {
+  const { pitch, startTime } = event.detail.note;
+  console.log(pitch, startTime);
+});
+```
+
+## CSS parts
+
+Use `midi-player::part(control-panel)` for the control strip. Other exposed names are `play-button`, `seek-bar`, `time`, `current-time`, `total-time` and `loading-overlay`.
+
+[Controls example](/playback) · [Generated API reference on GitHub](https://github.com/cifkao/html-midi-player/blob/master/doc/midi-player.md)

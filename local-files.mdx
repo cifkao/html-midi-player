@@ -1,0 +1,54 @@
+---
+title: "Open a local MIDI file"
+description: "Let a visitor choose a .mid or .midi file and play it with a synchronized piano roll."
+---
+
+The file picker hands your page a browser `File`. Give the player a temporary object URL for that file. This example keeps the selected MIDI file in the browser. The script still comes from a CDN.
+
+## Add a file picker
+
+Save this as an HTML page and serve it over HTTP. Choose a file, wait for the controls to load, then press **Play**.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Play a local MIDI file</title>
+    <script src="https://cdn.jsdelivr.net/combine/npm/tone@14.7.58,npm/@magenta/music@1.23.1/es6/core.js,npm/html-midi-player@1.6.0"></script>
+  </head>
+  <body>
+    <label>Open a MIDI file
+      <input id="file" type="file" accept=".mid,.midi,audio/midi">
+    </label>
+    <midi-player id="player" visualizer="#roll"></midi-player>
+    <midi-visualizer id="roll" type="piano-roll"></midi-visualizer>
+
+    <script>
+      const picker = document.getElementById('file');
+      const player = document.getElementById('player');
+      let activeUrl;
+
+      picker.addEventListener('change', () => {
+        const file = picker.files[0];
+        if (!file) return;
+        player.stop();
+        const previous = activeUrl;
+        activeUrl = URL.createObjectURL(file);
+        player.src = activeUrl;
+        if (previous) URL.revokeObjectURL(previous);
+      });
+    </script>
+  </body>
+</html>
+```
+
+## Manage the file lifetime
+
+Keep the current URL alive while the player uses it. Creating a URL and revoking it immediately can interrupt the asynchronous load. The example releases the previous URL on replacement. Browsers release outstanding object URLs when the document unloads.
+
+In a single-page app, also stop playback and revoke the current URL when the component unmounts. A `blob:` URL belongs to the current browser session. For a link that other people can open, host the file and use its HTTP URL.
+
+## Add instruments
+
+Add `sound-font` to the player to load instrument samples. Test with the default oscillator first if you need to distinguish a sample request failure from a bad file.

@@ -1,0 +1,44 @@
+---
+title: "MIDI visualizer API"
+description: "Set the file, view type and drawing configuration for a midi-visualizer element."
+---
+
+`<midi-visualizer>` draws a sequence. It can read a file independently or follow a player. [Register both elements](/installation) before using the API.
+
+## Attributes and properties
+
+| HTML attribute | JavaScript property | Use |
+| --- | --- | --- |
+| `type` | `type` | `piano-roll`, `waterfall` or `staff` |
+| `src` | `src` | File URL for a standalone view |
+| — | `noteSequence` | Magenta sequence to display, or `null` |
+| — | `config` | A JavaScript object with options for the chosen view |
+
+## Methods
+
+| Call | Effect |
+| --- | --- |
+| `redraw()` | Redraw the visualization |
+| `redraw(note)` | Redraw with a Magenta note highlighted |
+| `clearActiveNotes()` | Remove active note highlights |
+| `reload()` | Reinitialize the view with the current content |
+
+## Connect an existing view
+
+Use this pattern when a framework gives you element references or the elements are created after page load. With a fixed layout, the [visualizer attribute](/visualizers) is simpler. Use one binding method per pair.
+
+```html
+<midi-player id="track"></midi-player>
+<midi-visualizer id="view" type="piano-roll"></midi-visualizer>
+<script>
+  const track = document.getElementById('track');
+  const view = document.getElementById('view');
+  view.config = { noteHeight: 4, pixelsPerTimeStep: 60 };
+  track.addVisualizer(view);
+  track.src = './song.mid';
+</script>
+```
+
+Call `track.removeVisualizer(view)` when removing a dynamically linked view. To replace it, attach the new element with `addVisualizer`.
+
+[Generated API reference on GitHub](https://github.com/cifkao/html-midi-player/blob/master/doc/midi-visualizer.md)

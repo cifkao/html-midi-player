@@ -1,0 +1,78 @@
+---
+title: "Playback controls and events"
+description: "Start and stop playback, detect the end of a track, and style the built-in controls."
+---
+
+Use `start()` and `stop()` on a registered `<midi-player>`. Attach a `load` listener before setting the URL so you can enable custom controls when the track is ready.
+
+## Play from a button
+
+Add the [CDN script](/installation) to the page head. Place this example in the body. The built-in controls remain available, and both sets of controls report to the same status line.
+
+```html
+<midi-player id="track"></midi-player>
+<button type="button" id="start" disabled>Play</button>
+<button type="button" id="reset" disabled>Stop and rewind</button>
+<output id="status" aria-live="polite">Loading</output>
+
+<script>
+  const player = document.getElementById('track');
+  const start = document.getElementById('start');
+  const reset = document.getElementById('reset');
+  const statusLine = document.getElementById('status');
+
+  player.addEventListener('load', () => {
+    start.disabled = false;
+    reset.disabled = false;
+    statusLine.textContent = 'Ready';
+  });
+  start.addEventListener('click', () => player.start());
+  reset.addEventListener('click', () => {
+    player.stop();
+    player.currentTime = 0;
+    statusLine.textContent = 'Ready';
+  });
+  player.addEventListener('start', () => {
+    statusLine.textContent = 'Playing';
+  });
+  player.addEventListener('stop', event => {
+    statusLine.textContent = event.detail.finished ? 'Finished' : 'Stopped';
+  });
+  player.src = './song.mid';
+</script>
+```
+
+Calling `stop()` alone keeps the displayed position. A subsequent `start()` uses that offset if there are notes left to play. The reset button explicitly returns to zero.
+
+## Detect the end of a track
+
+Use `event.detail.finished` inside the `stop` handler. A user stopping early or another player starting should not advance a playlist. With `loop` enabled, a natural repeat fires `loop` instead.
+
+```js
+const track = document.getElementById('track');
+track.addEventListener('stop', event => {
+  if (event.detail.finished) console.log('Ready for the next track');
+});
+track.addEventListener('note', event => {
+  console.log('Pitch', event.detail.note.pitch);
+});
+```
+
+## Style the built-in controls
+
+The player exposes CSS shadow parts. Keep the play button and seek bar accessible when customizing colors.
+
+```css
+midi-player {
+  display: block;
+  max-width: 42rem;
+}
+
+midi-player::part(control-panel) {
+  background: #e4f6ef;
+  color: #143b33;
+  border-radius: 12px;
+}
+```
+
+See the [player API](/player-api) for the full list of shadow parts and events.

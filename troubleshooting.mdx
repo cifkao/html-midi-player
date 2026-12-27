@@ -1,0 +1,37 @@
+---
+title: "Troubleshooting"
+description: "Find the cause of silent playback, missing notes, file errors or a failed server build."
+---
+
+## The player is missing
+
+Run `customElements.get('midi-player')` in the browser console. If it returns `undefined`, inspect the JavaScript requests and first console error. Check that the [installation method](/installation) ran once and that the browser loaded the dependencies in order.
+
+## Bad MIDI file or expected MHdr
+
+Open the MIDI request in the network panel. Check the URL, status and response body. A single-page app can return the HTML shell with status 200 for a missing asset. A standard MIDI file begins with the four bytes `MThd`.
+
+Use a same-origin URL to rule out cross-origin restrictions. A remote server must allow the browser to read its response. For a file on a visitor’s computer, use the [file picker](/local-files) instead of a `file://` path.
+
+## Play is silent or stays disabled
+
+1. Try the file on the [official demo](https://cifkao.github.io/html-midi-player/).
+2. Remove `sound-font` to avoid sample downloads. If the oscillator works, inspect instrument requests.
+3. Wait for `load` and call `start()` from a user click. A browser may block audio started automatically.
+4. Check whether a second player started on the same page. Only one plays at a time.
+
+## Notes do not appear
+
+Check that `visualizer="#roll"` matches exactly one `id="roll"`. Use `document.getElementById('roll')` or `document.querySelector('#roll')`. A delayed component mount may require [binding the view by reference](/visualizer-api).
+
+## The progress indicator pauses on long notes
+
+Position updates follow note starts. A sustained note or a rest can leave the indicator stationary while playback continues.
+
+## The server build reports that HTMLElement is undefined
+
+Move the library import into a browser-only entry point. In Next.js, use the [client component example](/react) with a dynamic import inside an effect.
+
+## Report a reproducible issue
+
+Include the browser, package version, installation method, console message and a minimal page in a [GitHub issue](https://github.com/cifkao/html-midi-player/issues). Use a file you can share publicly, and remove private URLs or credentials from logs.

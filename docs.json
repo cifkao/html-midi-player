@@ -1,0 +1,56 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "html-midi-player",
+  "colors": {
+    "primary": "#107965",
+    "light": "#48D5AF",
+    "dark": "#0F6557"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": [
+          "index",
+          "installation"
+        ]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "local-files",
+          "visualizers",
+          "playback",
+          "react"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "player-api",
+          "visualizer-api",
+          "troubleshooting"
+        ]
+      }
+    ]
+  },
+  "agentSetup": [
+    {
+      "title": "Copy prompt",
+      "description": "Add a player to an existing app.",
+      "copy": "Add MIDI file playback using html-midi-player by Ondřej Cífka. Read the docs for /cifkao/html-midi-player on Context7 or https://github.com/cifkao/html-midi-player. Inspect the project first and reuse its build system. Register the elements once in the browser. Use a user-initiated Play action and a configurable MIDI URL. For custom controls use start(), stop() and the stop event with detail.finished. Test loading, playback and stopping. Tell me which checks you ran."
+    },
+    {
+      "title": "Copy piano roll prompt",
+      "copy": "Using https://github.com/cifkao/html-midi-player, add a browser MIDI player and synchronized piano roll. Use a unique visualizer ID, set visualizer on the player to the corresponding CSS selector, and put src only on the player. Use the existing project style. Verify that changing the file also updates the notes."
+    },
+    {
+      "title": "Try the live player",
+      "href": "https://cifkao.github.io/html-midi-player/"
+    },
+    {
+      "title": "Open the source",
+      "href": "https://github.com/cifkao/html-midi-player"
+    }
+  ]
+}
